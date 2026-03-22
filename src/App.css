@@ -1,0 +1,118 @@
+/* =============================================
+   App-specific CSS — Reset handled in index.css
+   Hero layout is 100% inline in Hero.jsx
+   ============================================= */
+
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+}
+
+section {
+  padding: 8rem 5%;
+  position: relative;
+}
+
+h2.section-title {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 3rem;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+/* ── Section Grids ── */
+.about-grid, .nutrition-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+
+.ingredients-grid, .reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  section { padding: 6rem 5%; }
+
+  h2.section-title { font-size: 2.5rem; }
+
+  .ingredients-grid, .reviews-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Hide desktop nav links — show hamburger */
+  .nav-menu { display: none !important; }
+  .mobile-menu-btn {
+    display: block !important;
+    cursor: pointer;
+    color: var(--text-primary);
+    z-index: calc(var(--z-nav) + 1);
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  section { padding: 4rem 5%; }
+
+  h2.section-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  /* Centre all section text */
+  section p, section h3, section h4, section small,
+  section label, section span:not([class]) {
+    text-align: center;
+  }
+
+  /* Centre flex children inside sections */
+  section > div, section > article {
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Single-column grids */
+  .about-grid, .nutrition-grid,
+  .ingredients-grid, .reviews-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  #product > div:nth-child(2) { height: 300px !important; }
+
+  /* Hide dark-mode badge */
+  .nav-dark-mode { display: none !important; }
+
+  /* CTA buttons stack vertically and center */
+  .cta-buttons {
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem !important;
+    align-items: center;
+  }
+  .cta-buttons button { width: 100%; }
+
+  /* Footer stacks */
+  .footer-container {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center;
+    gap: 2rem;
+  }
+  .footer-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem !important;
+  }
+}
+
+/* ── Small phones ── */
+@media (max-width: 375px) {
+  .nutrition-label { padding: 1.5rem !important; }
+}
